@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CacaoInteligente - Revolucionamos el cultivo de cacao con IA</title>
+    <style>
+        /* ESTILOS GENERALES */
+        :root {
+            --primary: #2E7D32; /* Verde cacao */
+            --secondary: #FF9800; /* Naranja */
+            --accent: #795548; /* Marrón cacao */
+            --light: #F5F5F5;
+            --dark: #333333;
+            --text: #424242;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        section {
+            padding: 5rem 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #1B5E20;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #F57C00;
+        }
+        
+        /* HEADER */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* HERO SECTION */
+        #hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 10rem 2rem;
+        }
+        
+        #hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* PROBLEM SECTION */
+        #problem {
+            background: var(--light);
+        }
+        
+        .problem-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .problem-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        /* SOLUTION SECTION */
+        .solution-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* PRODUCT SECTION */
+        #product {
+            background: var(--light);
+        }
+        
+        .product-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .app-feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .app-feature h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* BUSINESS MODEL SECTION */
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .plan {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .plan.featured {
+            border: 2px solid var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .plan.featured:before {
+            content: 'RECOMENDADO';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .plan h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .plan ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .plan li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .plan li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* MARKET SECTION */
+        #market {
+            background: var(--light);
+        }
+        
+        .market-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .stat h3 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .strategy {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* TEAM SECTION */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .member {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .member-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--light);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        .member h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .member p {
+            font-size: 0.9rem;
+        }
+        
+        /* CONTACT SECTION */
+        #contact {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.8)), url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        #contact h2 {
+            color: white;
+        }
+        
+        #contact h2:after {
+            background: var(--secondary);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            text-align: left;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            .plan.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span>CacaoInteligente</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#problem">Problema</a></li>
+                <li><a href="#solution">Solución</a></li>
+                <li><a href="#product">Producto</a></li>
+                <li><a href="#business-model">Modelo</a></li>
+                <li><a href="#market">Mercado</a></li>
+                <li><a href="#team">Equipo</a></li>
+                <li><a href="#contact" class="btn">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <h1>Revolucionamos el cultivo de cacao con Inteligencia Artificial</h1>
+            <p>Diagnóstico preciso de plagas, recomendaciones inteligentes y aumento de productividad para pequeños y medianos productores</p>
+            <a href="#contact" class="btn">Solicitar Demo Gratuita</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem">
+        <div class="container">
+            <h2>El cacao ecuatoriano enfrenta una crisis silenciosa</h2>
+            <div class="problem-cards">
+                <div class="problem-card">
+                    <div class="problem-icon">📉</div>
+                    <h3>30% de pérdidas anuales</h3>
+                    <p>Por plagas como moniliasis y escoba de bruja detectadas demasiado tarde</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <h3>40% más en agroquímicos</h3>
+                    <p>Aplicaciones incorrectas y preventivas generan gastos innecesarios</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🌍</div>
+                    <h3>Calidad inconsistente</h3>
+                    <p>Dificultad para acceder a mercados premium y precios justos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="container">
+            <h2>La primera plataforma de agricultura de precisión para cacao</h2>
+            <div class="solution-features">
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-content">
+                        <h3>Diagnóstico con IA</h3>
+                        <p>Analiza fotos de mazorcas y hojas para detectar plagas en segundos con más del 95% de precisión</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚠️</div>
+                    <div class="feature-content">
+                        <h3>Alertas tempranas</h3>
+                        <p>Predice brotes epidemiológicos con 7 días de anticipación usando datos climáticos locales</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-content">
+                        <h3>Recomendaciones precisas</h3>
+                        <p>Dosis exactas y momentos óptimos para cada tratamiento, reduciendo costos hasta en 30%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product">
+        <div class="container">
+            <h2>Nuestra plataforma integral</h2>
+            <div class="product-demo">
+                <div class="app-feature">
+                    <h3>App Móvil Intuitiva</h3>
+                    <p>Funciona offline - Diseñada específicamente para productores - Interfaz en español sencilla</p>
+                </div>
+                <div class="app-feature">
+                    <h3>Dashboard Web Completo</h3>
+                    <p>Gestión integral de fincas - Historial de tratamientos - Reportes automáticos - Análisis de tendencias</p>
+                </div>
+                <div class="app-feature">
+                    <h3>Servicio de Drones Opcional</h3>
+                    <p>Mapas de salud de plantaciones - Análisis multiespectral - Monitoreo de grandes extensiones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section id="business-model">
+        <div class="container">
+            <h2>Modelo de suscripción accesible</h2>
+            <div class="pricing-plans">
+                <div class="plan">
+                    <h3>Plan Básico</h3>
+                    <p class="price">$5/hectárea/mes</p>
+                    <ul>
+                        <li>App móvil con diagnóstico de plagas</li>
+                        <li>Recomendaciones básicas de tratamiento</li>
+                        <li>Soporte por correo electrónico</li>
+                        <li>Reportes mensuales básicos</li>
+                    </ul>
+                    <a href="#contact" class="btn">Comenzar</a>
+                </div>
+                <div class="plan featured">
+                    <h3>Plan Premium</h3>
+                    <p class="price">$12/hectárea/mes</p>
+                    <ul>
+                        <li>Todo lo incluido en el Plan Básico</li>
+                        <li>4 vuelos de dron anuales con análisis</li>
+                        <li>Análisis de suelo y recomendaciones avanzadas</li>
+                        <li>Soporte prioritario telefónico</li>
+                        <li>Dashboard web premium</li>
+                    </ul>
+                    <a href="#contact" class="btn">Comenzar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section id="market">
+        <div class="container">
+            <h2>Mercado objetivo claro y en crecimiento</h2>
+            <div class="market-stats">
+                <div class="stat">
+                    <h3>120,000+</h3>
+                    <p>Hectáreas de cacao en Ecuador</p>
+                </div>
+                <div class="stat">
+                    <h3>15,000+</h3>
+                    <p>Pequeños y medianos productores</p>
+                </div>
+                <div class="stat">
+                    <h3>$500M+</h3>
+                    <p>Mercado potencial anual</p>
+                </div>
+            </div>
+            <div class="strategy">
+                <p><strong>Estrategia inicial:</strong> Asociaciones de productores en Guayas, Los Ríos y El Oro, expandiéndonos progresivamente a otras regiones cacaoteras del país.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="container">
+            <h2>Nuestro equipo fundador</h2>
+            <div class="team-members">
+                <div class="member">
+                    <div class="member-img">👩‍🌾</div>
+                    <h3>María González</h3>
+                    <p><strong>Ingeniera Agrónoma</strong><br>15 años de experiencia en cultivo de cacao - Ex-INLAP</p>
+                </div>
+                <div class="member">
+                    <div class="member-img">👨‍💻</div>
+                    <h3>Carlos Mendoza</h3>
+                    <p><strong>Científico de Datos</strong><br>PhD en IA - Experiencia en visión por computadora</p>
+                </div>
+                <div class="member">
+                    <div class="member-img">👩‍💼</div>
+                    <h3>Ana López</h3>
+                    <p><strong>Desarrolladora Full-Stack</strong><br>Especialista en apps móviles para agricultura</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>¿Listo para transformar su cultivo de cacao?</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p>📧 hola@cacointeligente.ec</p>
+                    <p>📱 +593 98 765 4321</p>
+                    <p>📍 Guayaquil, Ecuador</p>
+                    <p>🕒 Lunes a Viernes: 8:00 - 17:00</p>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="hectares">¿Cuántas hectáreas de cacao cultiva?</label>
+                        <input type="text" id="hectares" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje adicional</label>
+                        <textarea id="message" class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Solicitar Demo Gratuita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">💼</a>
+            <a href="#">🐦</a>
+        </div>
+        <p>&copy; 2023 CacaoInteligente. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+        
+        // Simple form submission handler
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por su interés! Nos pondremos en contacto pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
